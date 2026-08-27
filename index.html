@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#7c3aed" />
     <title>SplitWise – Cloud</title>
-    <!-- PWA Manifest (inline via blob) -->
     <link rel="manifest" id="manifestLink" href="#" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
+    </script>
 
-    <!-- ===== FIREBASE SDK (Compat - NO offline persistence) ===== -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <!-- ===== FIREBASE SDK ===== -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js">
+    </script>
 
     <script>
-        // ===== FIREBASE CONFIG =====
         const firebaseConfig = {
             apiKey: "AIzaSyCai_ssGojaIZxs86-oksULvhgov2F6nFI",
             authDomain: "messanger-app-653cd.firebaseapp.com",
@@ -27,28 +29,17 @@
             appId: "1:218606106427:web:a11567d3bbf137857b691e",
             measurementId: "G-MW1VCH7751"
         };
-
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
         const auth = firebase.auth();
-
         console.log("✅ Firebase Connected!");
-        console.log("📁 Firestore:", db);
-        console.log("🔐 Auth:", auth);
-
-        db.collection("test").doc("connection").set({
-            message: "Firebase is working!",
-            time: new Date().toISOString()
-        }).then(() => {
-            console.log("✅ Firebase write successful!");
-        }).catch(err => {
-            console.error("❌ Firebase write failed:", err);
-            alert("⚠️ Firebase connection failed. Please check:\n1. Internet connection\n2. Firestore is enabled in Firebase Console\n3. Security rules allow read/write");
-        });
+        db.collection("test").doc("connection").set({ message: "Firebase is working!", time: new Date().toISOString() })
+            .then(() => console.log("✅ Firebase write successful!"))
+            .catch(err => console.error("❌ Firebase write failed:", err));
     </script>
 
     <style>
-        /* ===== CSS ===== */
+        /* ===== ROOT ===== */
         :root {
             --bg-primary: #0b0d1a;
             --bg-secondary: #12142a;
@@ -74,6 +65,51 @@
             --card-min-width: 280px;
             --person-card-min-width: 200px;
             --pie-size: 220px;
+            --glow-color: rgba(124, 58, 237, 0.3);
+        }
+
+        /* ===== THEMES ===== */
+        .theme-purple {
+            --accent-1: #7c3aed;
+            --accent-2: #8b5cf6;
+            --accent-3: #a78bfa;
+            --accent-gradient: linear-gradient(135deg, #7c3aed, #a78bfa, #6ee7b7);
+            --glow-color: rgba(124, 58, 237, 0.3);
+        }
+        .theme-blue {
+            --accent-1: #2563eb;
+            --accent-2: #3b82f6;
+            --accent-3: #60a5fa;
+            --accent-gradient: linear-gradient(135deg, #2563eb, #60a5fa, #34d399);
+            --glow-color: rgba(37, 99, 235, 0.3);
+        }
+        .theme-green {
+            --accent-1: #059669;
+            --accent-2: #10b981;
+            --accent-3: #34d399;
+            --accent-gradient: linear-gradient(135deg, #059669, #34d399, #fbbf24);
+            --glow-color: rgba(5, 150, 105, 0.3);
+        }
+        .theme-pink {
+            --accent-1: #db2777;
+            --accent-2: #ec4899;
+            --accent-3: #f472b6;
+            --accent-gradient: linear-gradient(135deg, #db2777, #f472b6, #fbbf24);
+            --glow-color: rgba(219, 39, 119, 0.3);
+        }
+        .theme-orange {
+            --accent-1: #ea580c;
+            --accent-2: #f97316;
+            --accent-3: #fb923c;
+            --accent-gradient: linear-gradient(135deg, #ea580c, #fb923c, #fbbf24);
+            --glow-color: rgba(234, 88, 12, 0.3);
+        }
+        .theme-teal {
+            --accent-1: #0d9488;
+            --accent-2: #14b8a6;
+            --accent-3: #2dd4bf;
+            --accent-gradient: linear-gradient(135deg, #0d9488, #2dd4bf, #6ee7b7);
+            --glow-color: rgba(13, 148, 136, 0.3);
         }
 
         .light-theme {
@@ -104,7 +140,7 @@
             overflow-x: hidden;
             user-select: none;
             -webkit-user-select: none;
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: background 0.5s ease, color 0.5s ease;
         }
 
         ::-webkit-scrollbar {
@@ -118,6 +154,7 @@
             border-radius: 10px;
         }
 
+        /* ===== ANIMATIONS ===== */
         @keyframes float {
             0%,
             100% {
@@ -130,10 +167,10 @@
         @keyframes pulse-glow {
             0%,
             100% {
-                box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+                box-shadow: 0 0 20px var(--glow-color);
             }
             50% {
-                box-shadow: 0 0 40px rgba(124, 58, 237, 0.5);
+                box-shadow: 0 0 50px var(--glow-color);
             }
         }
         @keyframes fadeInUp {
@@ -144,6 +181,26 @@
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
             }
         }
         @keyframes slideDown {
@@ -168,11 +225,30 @@
                 opacity: 1;
             }
         }
+        @keyframes glow-pulse {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px var(--glow-color));
+            }
+            50% {
+                filter: drop-shadow(0 0 25px var(--glow-color));
+            }
+        }
 
         .animate-in {
             animation: fadeInUp 0.6s ease forwards;
         }
+        .animate-in-down {
+            animation: fadeInDown 0.5s ease forwards;
+        }
+        .animate-scale {
+            animation: scaleIn 0.5s ease forwards;
+        }
+        .glow-pulse {
+            animation: glow-pulse 2.5s ease-in-out infinite;
+        }
 
+        /* ===== SPLASH ===== */
         #splashScreen {
             position: fixed;
             inset: 0;
@@ -193,34 +269,47 @@
             pointer-events: none;
         }
         #splashScreen .splash-logo {
-            width: 80px;
-            height: 80px;
+            width: 90px;
+            height: 90px;
             background: var(--accent-gradient);
-            border-radius: 24px;
+            border-radius: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
+            font-size: 44px;
             font-weight: 800;
             color: #fff;
-            box-shadow: 0 0 60px rgba(124, 58, 237, 0.3);
+            box-shadow: 0 0 60px var(--glow-color);
             animation: float 2.5s ease-in-out infinite, pulse-glow 2.5s ease-in-out infinite;
             margin-bottom: 24px;
+            position: relative;
+        }
+        #splashScreen .splash-logo::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 32px;
+            background: var(--accent-gradient);
+            opacity: 0.2;
+            filter: blur(20px);
+            z-index: -1;
+            animation: pulse-glow 2.5s ease-in-out infinite;
         }
         #splashScreen .splash-title {
-            font-size: 36px;
+            font-size: 40px;
             font-weight: 800;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
         }
         #splashScreen .splash-sub {
             color: var(--text-secondary);
             font-size: 14px;
             font-weight: 400;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
             opacity: 0.7;
         }
@@ -237,6 +326,7 @@
             animation: dot-flash 1.4s ease-in-out infinite;
         }
 
+        /* ===== ACCOUNT OVERLAY ===== */
         .account-overlay {
             position: fixed;
             inset: 0;
@@ -330,7 +420,7 @@
         .account-card .form-group .pin-dots span.filled {
             background: var(--accent-1);
             border-color: var(--accent-1);
-            box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 0 12px var(--glow-color);
         }
         .account-card .pin-input-wrapper {
             position: relative;
@@ -373,7 +463,7 @@
         .account-card .avatar-grid .avatar-option.selected {
             border-color: var(--accent-1);
             background: rgba(124, 58, 237, 0.2);
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+            box-shadow: 0 0 20px var(--glow-color);
         }
         .account-card .avatar-preview {
             display: flex;
@@ -416,6 +506,7 @@
             color: var(--text-secondary);
         }
 
+        /* ===== APP CONTAINER ===== */
         .app-container {
             max-width: var(--container-max);
             margin: 0 auto;
@@ -439,8 +530,10 @@
         }
         .glass:hover {
             background: var(--bg-card-hover);
+            transform: translateY(-2px);
         }
 
+        /* ===== HEADER ===== */
         .header {
             display: flex;
             align-items: center;
@@ -467,7 +560,7 @@
             font-size: 24px;
             font-weight: 800;
             color: #fff;
-            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.35);
+            box-shadow: 0 8px 32px var(--glow-color);
             animation: pulse-glow 3s ease-in-out infinite;
         }
         .logo-text {
@@ -486,7 +579,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
         .header-user {
@@ -502,6 +595,7 @@
         }
         .header-user:hover {
             background: var(--bg-card-hover);
+            transform: scale(1.03);
         }
         .header-user .user-avatar {
             width: 34px;
@@ -514,6 +608,11 @@
             background: rgba(124, 58, 237, 0.15);
             overflow: hidden;
             flex-shrink: 0;
+        }
+        .header-user .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .header-user .user-name {
             font-size: 13px;
@@ -547,6 +646,7 @@
         .whatsapp-btn:hover {
             background: var(--bg-card-hover);
             transform: scale(1.05);
+            color: var(--text-primary);
         }
         .whatsapp-btn {
             background: #25D366;
@@ -556,12 +656,13 @@
         .whatsapp-btn:hover {
             background: #1ebe5c;
             border-color: #1ebe5c;
+            color: #fff;
         }
         .whatsapp-btn i {
             font-size: 24px;
         }
 
-        /* --- Install Button in Header --- */
+        /* ===== INSTALL HEADER BUTTON - ALWAYS VISIBLE ===== */
         .install-header-btn {
             background: var(--accent-gradient);
             border: none;
@@ -569,7 +670,7 @@
             color: #fff;
             padding: 0 18px;
             height: 44px;
-            display: none;
+            display: flex;
             align-items: center;
             gap: 8px;
             font-family: var(--font);
@@ -577,15 +678,19 @@
             font-weight: 600;
             cursor: pointer;
             transition: all var(--transition);
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            box-shadow: 0 4px 20px var(--glow-color);
             text-decoration: none;
             white-space: nowrap;
         }
         .install-header-btn:hover {
             transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.45);
+            box-shadow: 0 8px 32px var(--glow-color);
         }
         .install-header-btn.show {
+            display: flex;
+        }
+        /* Always show on all platforms - we'll control visibility via JS */
+        .install-header-btn {
             display: flex;
         }
 
@@ -605,14 +710,24 @@
             position: relative;
             overflow: hidden;
         }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+            transition: background 0.3s;
+        }
+        .btn:hover::after {
+            background: rgba(255, 255, 255, 0.06);
+        }
         .btn-primary {
             background: var(--accent-gradient);
             color: #fff;
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            box-shadow: 0 4px 20px var(--glow-color);
         }
         .btn-primary:hover {
             transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.45);
+            box-shadow: 0 8px 32px var(--glow-color);
         }
         .btn-secondary {
             background: var(--bg-card);
@@ -669,21 +784,47 @@
         .lang-btn.active {
             background: var(--accent-1);
             color: #fff;
-            box-shadow: 0 2px 12px rgba(124, 58, 237, 0.3);
+            box-shadow: 0 2px 12px var(--glow-color);
         }
 
+        /* ===== SUBJECTS ===== */
         .subjects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
             gap: 20px;
             margin-top: 24px;
         }
+        .subjects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .subjects-list .subject-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .subjects-list .subject-card .card-icon {
+            margin-bottom: 0;
+        }
+        .subjects-list .subject-card .card-meta {
+            flex: 1;
+            justify-content: flex-end;
+        }
+
         .subject-card {
             padding: 24px;
             cursor: pointer;
             transition: all var(--transition);
             position: relative;
             overflow: hidden;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
         }
         .subject-card::before {
             content: '';
@@ -703,7 +844,8 @@
         }
         .subject-card:hover {
             transform: translateY(-6px) scale(1.01);
-            border-color: rgba(124, 58, 237, 0.3);
+            border-color: var(--accent-1);
+            box-shadow: 0 12px 40px var(--glow-color);
         }
         .subject-card>* {
             position: relative;
@@ -793,6 +935,7 @@
             border-radius: 12px;
             font-size: 11px;
             font-weight: 600;
+            animation: pulse-glow 1.5s ease-in-out infinite;
         }
 
         .empty-state {
@@ -819,43 +962,95 @@
             line-height: 1.6;
         }
 
+        /* ===== OVERALL SUMMARY ===== */
         .overall-summary {
             margin: 24px 0 32px;
-            padding: 20px 24px;
+            padding: 24px;
             border-radius: var(--radius);
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
             backdrop-filter: blur(12px);
+            transition: all var(--transition);
         }
-        .overall-summary h3 {
-            font-size: 18px;
+        .overall-summary:hover {
+            border-color: var(--accent-1);
+            box-shadow: 0 8px 32px var(--glow-color);
+        }
+        .overall-summary .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .overall-summary .summary-header h3 {
+            font-size: 20px;
             font-weight: 700;
-            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .overall-summary table {
+        .overall-summary .summary-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 4px;
+            border: 1px solid var(--border-glass);
+        }
+        .overall-summary .summary-tabs button {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .overall-summary .summary-tabs button.active {
+            background: var(--accent-1);
+            color: #fff;
+            box-shadow: 0 2px 12px var(--glow-color);
+        }
+        .overall-summary .summary-tabs button:hover:not(.active) {
+            color: var(--text-primary);
+        }
+
+        .summary-table-wrap {
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+        .summary-table-wrap table {
             width: 100%;
             border-collapse: collapse;
             font-size: 14px;
         }
-        .overall-summary th {
+        .summary-table-wrap th {
             text-align: left;
             color: var(--text-muted);
             font-weight: 600;
             text-transform: uppercase;
-            font-size: 12px;
-            padding: 8px 12px;
-            border-bottom: 1px solid var(--border-glass);
+            font-size: 11px;
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--border-glass);
+            letter-spacing: 0.5px;
         }
-        .overall-summary td {
+        .summary-table-wrap td {
             padding: 10px 12px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: middle;
         }
-        .overall-summary tr:last-child td {
+        .summary-table-wrap tr:last-child td {
             border-bottom: none;
         }
+        .summary-table-wrap tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
         .amount-positive {
             color: var(--success);
             font-weight: 600;
@@ -868,6 +1063,83 @@
             color: var(--text-muted);
         }
 
+        .status-badge-sm {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .status-badge-sm.paid {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--success);
+        }
+        .status-badge-sm.pending {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--warning);
+        }
+        .status-badge-sm.settled {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        .debt-tree {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+        }
+        .debt-tree .debt-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .debt-tree .debt-item:last-child {
+            border-bottom: none;
+        }
+        .debt-tree .debt-arrow {
+            color: var(--text-muted);
+            margin: 0 8px;
+        }
+
+        .monthly-breakdown {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+        }
+        .monthly-breakdown .month-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .monthly-breakdown .month-item:last-child {
+            border-bottom: none;
+        }
+        .monthly-breakdown .month-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--border-glass);
+            border-radius: 4px;
+            margin: 0 16px;
+            overflow: hidden;
+        }
+        .monthly-breakdown .month-bar .fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent-gradient);
+            transition: width 0.8s ease;
+        }
+
+        /* ===== MODAL ===== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -952,6 +1224,7 @@
             justify-content: center;
         }
 
+        /* ===== DETAIL VIEW ===== */
         .detail-view {
             animation: fadeInUp 0.5s ease;
         }
@@ -1032,7 +1305,8 @@
         }
         .person-card:hover {
             background: var(--bg-card-hover);
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
         }
         .person-card .person-header {
             display: flex;
@@ -1107,6 +1381,7 @@
             cursor: pointer;
             font-size: 12px;
             padding: 0 4px;
+            transition: color 0.2s;
         }
         .person-card .expense-item .expense-actions button:hover {
             color: var(--text-primary);
@@ -1128,6 +1403,7 @@
             font-family: var(--font);
             font-size: 12px;
             outline: none;
+            transition: border 0.2s;
         }
         .person-card .add-expense-row input:focus {
             border-color: var(--accent-1);
@@ -1396,6 +1672,7 @@
             color: var(--accent-3);
         }
 
+        /* ===== TOAST ===== */
         .toast-container {
             position: fixed;
             bottom: 24px;
@@ -1442,13 +1719,14 @@
             padding: 0 4px;
         }
 
+        /* ===== SHARE TEMPLATE - LARGER FONT ===== */
         #shareTemplate {
             position: fixed;
             left: -9999px;
             top: 0;
             width: 1080px;
             height: 1920px;
-            padding: 40px;
+            padding: 50px 48px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
@@ -1470,29 +1748,29 @@
         #shareTemplate .share-header {
             display: flex;
             align-items: center;
-            gap: 16px;
-            padding-bottom: 20px;
+            gap: 20px;
+            padding-bottom: 28px;
             border-bottom: 2px solid rgba(0, 0, 0, 0.06);
             flex-shrink: 0;
             position: relative;
             z-index: 1;
         }
         #shareTemplate .share-header .logo-box {
-            width: 56px;
-            height: 56px;
+            width: 72px;
+            height: 72px;
             background: var(--accent-gradient);
-            border-radius: 16px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 36px;
             font-weight: 800;
             color: #fff;
             flex-shrink: 0;
-            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
         }
         #shareTemplate .share-header .brand {
-            font-size: 36px;
+            font-size: 44px;
             font-weight: 700;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
@@ -1504,8 +1782,8 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            padding-top: 24px;
+            gap: 28px;
+            padding-top: 28px;
             position: relative;
             z-index: 1;
             overflow-y: hidden;
@@ -1513,79 +1791,82 @@
         #shareTemplate .subject-card {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(8px);
-            border-radius: 24px;
-            padding: 24px 28px;
+            border-radius: 28px;
+            padding: 32px 36px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.6);
             flex-shrink: 0;
         }
         #shareTemplate .subject-card .subject-name {
-            font-size: 32px;
-            font-weight: 700;
+            font-size: 40px;
+            font-weight: 800;
             color: #1a1a2e;
         }
         #shareTemplate .subject-card .subject-total {
-            font-size: 24px;
+            font-size: 30px;
             font-weight: 500;
             color: #4a4a6a;
-            margin-top: 4px;
+            margin-top: 6px;
         }
         #shareTemplate .subject-card .subject-total strong {
             color: #7c3aed;
             font-weight: 700;
+            font-size: 34px;
         }
         #shareTemplate .person-list {
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
             overflow-y: auto;
+            padding-right: 4px;
         }
         #shareTemplate .person-card {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(4px);
-            border-radius: 18px;
-            padding: 16px 20px;
+            border-radius: 22px;
+            padding: 22px 26px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.5);
         }
         #shareTemplate .person-card .person-name {
-            font-size: 20px;
-            font-weight: 600;
+            font-size: 26px;
+            font-weight: 700;
             color: #1a1a2e;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
         }
         #shareTemplate .person-card .expense-row {
             display: flex;
             justify-content: space-between;
-            font-size: 16px;
+            font-size: 20px;
             color: #4a4a6a;
-            padding: 2px 0;
+            padding: 4px 0;
             border-bottom: 1px dashed rgba(0, 0, 0, 0.04);
         }
         #shareTemplate .person-card .expense-row .cat {
             font-weight: 500;
+            font-size: 20px;
         }
         #shareTemplate .person-card .expense-row .amt {
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 20px;
         }
         #shareTemplate .person-card .person-total-share {
             display: flex;
             justify-content: space-between;
-            font-size: 17px;
-            font-weight: 600;
+            font-size: 22px;
+            font-weight: 700;
             color: #1a1a2e;
-            margin-top: 6px;
-            padding-top: 6px;
+            margin-top: 10px;
+            padding-top: 10px;
             border-top: 2px solid rgba(0, 0, 0, 0.06);
         }
         #shareTemplate .person-card .person-status {
-            font-size: 15px;
-            font-weight: 600;
-            padding: 4px 16px;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 6px 20px;
             border-radius: 30px;
             display: inline-block;
-            background: rgba(0, 0, 0, 0.04);
         }
         #shareTemplate .person-card .person-status.gets {
             color: #059669;
@@ -1608,71 +1889,121 @@
             background: rgba(52, 211, 153, 0.12);
         }
         #shareTemplate .share-footer {
-            padding-top: 16px;
+            padding-top: 20px;
             border-top: 2px solid rgba(0, 0, 0, 0.04);
             text-align: center;
-            font-size: 16px;
+            font-size: 20px;
             color: #6b6b8a;
             letter-spacing: 0.5px;
             flex-shrink: 0;
             position: relative;
             z-index: 1;
-        }
-
-        /* ---- Install Banner (bottom) ---- */
-        .install-banner {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9998;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-glass);
-            border-radius: var(--radius);
-            padding: 14px 24px;
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(16px);
-            display: none;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 90%;
-            animation: slideDown 0.5s ease;
-        }
-        .install-banner.show {
-            display: flex;
-        }
-        .install-banner .message {
-            font-size: 14px;
             font-weight: 500;
-            color: var(--text-primary);
-        }
-        .install-banner .btn {
-            padding: 8px 22px;
-            font-size: 14px;
-        }
-        .install-banner .btn-close {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 20px;
-            cursor: pointer;
-            padding: 4px 8px;
-            transition: color 0.2s;
-        }
-        .install-banner .btn-close:hover {
-            color: var(--text-primary);
         }
 
-        .hidden {
-            display: none !important;
+        /* ===== ACCOUNT PANEL (No Upload Button) ===== */
+        .account-panel .panel-avatar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
         }
-        .flex-center {
+        .account-panel .panel-avatar .big-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 48px;
+            background: var(--accent-gradient);
+            border: 3px solid var(--border-glass);
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--glow-color);
+            transition: all var(--transition);
         }
+        .account-panel .panel-avatar .big-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .account-panel .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 4px;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 14px;
+            align-items: center;
+        }
+        .account-panel .info-row .label {
+            color: var(--text-secondary);
+        }
+        .account-panel .info-row .value {
+            font-weight: 500;
+        }
+        .account-panel .info-row select {
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+        .account-panel .info-row select:focus {
+            border-color: var(--accent-1);
+        }
+
+        .account-panel .theme-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .account-panel .theme-options .theme-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--border-glass);
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .account-panel .theme-options .theme-dot:hover {
+            transform: scale(1.12);
+        }
+        .account-panel .theme-options .theme-dot.active {
+            border-color: var(--accent-1);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+        .account-panel .theme-options .theme-dot.active::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .account-panel .panel-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .account-panel .panel-actions .btn {
+            flex: 1;
+            justify-content: center;
+            min-width: 100px;
+        }
+
+        /* ===== PARTICLES ===== */
         .particle-bg {
             position: fixed;
             inset: 0;
@@ -1705,6 +2036,87 @@
             }
         }
 
+        .hidden {
+            display: none !important;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== INSTALL OVERLAY ===== */
+        .install-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99997;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .install-overlay.active {
+            display: flex;
+        }
+        .install-overlay .install-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            max-width: 400px;
+            width: 100%;
+            padding: 32px 28px;
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: scaleIn 0.4s ease;
+        }
+        .install-overlay .install-card .install-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+        .install-overlay .install-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .install-overlay .install-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .install-overlay .install-card .steps {
+            text-align: left;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .install-overlay .install-card .steps strong {
+            color: var(--text-primary);
+        }
+        .install-overlay .install-card .btn-close-install {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .install-overlay .install-card .btn-close-install:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 640px) {
             .app-container {
                 padding: 12px 16px 80px;
@@ -1764,11 +2176,6 @@
                 padding: 0;
                 justify-content: center;
             }
-            .install-banner {
-                padding: 12px 16px;
-                width: 95%;
-                bottom: 12px;
-            }
             .install-header-btn {
                 font-size: 13px;
                 padding: 0 14px;
@@ -1777,12 +2184,22 @@
             .install-header-btn span.label {
                 display: none;
             }
+            .overall-summary .summary-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .overall-summary .summary-tabs {
+                justify-content: center;
+            }
+            .account-panel .panel-actions .btn {
+                flex: 1 1 100%;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== SPLASH SCREEN ===== -->
+    <!-- ===== SPLASH ===== -->
     <div id="splashScreen">
         <div class="splash-logo">÷</div>
         <div class="splash-title">SplitWise</div>
@@ -1858,8 +2275,7 @@
                     <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
                     <button class="lang-btn" data-lang="ml" onclick="setLanguage('ml')">മ</button>
                 </div>
-                <!-- Install button in header -->
-                <button class="install-header-btn" id="installHeaderBtn" title="Install App">
+                <button class="install-header-btn" id="installHeaderBtn" onclick="handleInstallClick()">
                     <span>📲</span> <span class="label">Install</span>
                 </button>
                 <a href="https://wa.me/971566412245?text=Hi" target="_blank" class="whatsapp-btn" title="Help line - WhatsApp">
@@ -1877,14 +2293,19 @@
 
         <div id="subjectsView">
             <div id="overallSummary" class="overall-summary hidden">
-                <h3><span>📊</span> <span data-i18n="overallSummary">Overall Summary</span></h3>
-                <div style="overflow-x:auto;">
-                    <table><thead><tr><th data-i18n="person">Person</th><th>Total Paid</th><th>Balance</th></tr></thead><tbody id="overallSummaryBody"></tbody></table>
+                <div class="summary-header">
+                    <h3><span>📊</span> <span data-i18n="overallSummary">Overall Summary</span></h3>
+                    <div class="summary-tabs">
+                        <button class="active" data-tab="balances" onclick="switchSummaryTab('balances')">Balances</button>
+                        <button data-tab="debts" onclick="switchSummaryTab('debts')">Who Owes Whom</button>
+                        <button data-tab="monthly" onclick="switchSummaryTab('monthly')">Monthly</button>
+                    </div>
                 </div>
+                <div id="summaryContent"></div>
             </div>
             <div class="flex-center" style="justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
                 <div style="display:flex;gap:8px;flex:1;flex-wrap:wrap;">
-                    <input type="text" id="subjectSearch" placeholder="🔍 Search name or tag..." oninput="renderSubjects()" style="flex:1;min-width:140px;padding:8px 14px;background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;" />
+                    <input type="text" id="subjectSearch" placeholder="🔍 Search name or tag..." oninput="renderSubjects()" style="flex:1;min-width:140px;padding:8px 14px;background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;transition:border 0.2s;" />
                     <select id="subjectSort" onchange="renderSubjects()" style="padding:8px 14px;background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;">
                         <option value="name">Sort by Name</option>
                         <option value="date">Sort by Date</option>
@@ -1909,7 +2330,7 @@
                     <h1 id="detailTitle">Trip</h1>
                     <span class="badge-type" id="detailType">trip</span>
                     <span style="font-size:13px;color:var(--text-muted);" id="detailDate"></span>
-                    <span id="detailOverdue" style="display:none;background:var(--danger);color:#fff;padding:2px 12px;border-radius:12px;font-size:12px;font-weight:600;">⚠️ Overdue</span>
+                    <span id="detailOverdue" style="display:none;background:var(--danger);color:#fff;padding:2px 12px;border-radius:12px;font-size:12px;font-weight:600;animation:pulse-glow 1.5s ease-in-out infinite;">⚠️ Overdue</span>
                 </div>
                 <div class="actions">
                     <button class="btn btn-danger btn-sm" onclick="deleteCurrentSubject()"><span>🗑</span> <span data-i18n="delete">Delete</span></button>
@@ -1983,7 +2404,7 @@
         </div>
     </div>
 
-    <!-- ===== ACCOUNT PANEL ===== -->
+    <!-- ===== ACCOUNT PANEL (No upload button) ===== -->
     <div class="account-overlay" id="accountPanel">
         <div class="account-card account-panel">
             <div class="card-title">👤 Account</div>
@@ -1991,11 +2412,31 @@
                 <div class="big-avatar" id="panelAvatar">🧑</div>
             </div>
             <div class="info-row"><span class="label">Name</span><span class="value" id="panelName">User</span></div>
-            <div class="info-row"><span class="label">Theme</span>
-                <select onchange="setTheme(this.value)">
-                    <option value="dark">Dark</option>
-                    <option value="light">Light</option>
+            <div class="info-row"><span class="label">Username</span><span class="value" id="panelUsername">—</span></div>
+            <div class="info-row">
+                <span class="label">Theme</span>
+                <select id="panelThemeSelect" onchange="applyThemeFromSelect(this.value)">
+                    <option value="purple">Purple</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="pink">Pink</option>
+                    <option value="orange">Orange</option>
+                    <option value="teal">Teal</option>
                 </select>
+            </div>
+            <div class="info-row">
+                <span class="label">Color Theme</span>
+                <div class="theme-options" id="themeOptions">
+                    <div class="theme-dot active" data-theme="purple" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);" onclick="selectColorTheme('purple')"></div>
+                    <div class="theme-dot" data-theme="blue" style="background:linear-gradient(135deg,#2563eb,#60a5fa);" onclick="selectColorTheme('blue')"></div>
+                    <div class="theme-dot" data-theme="green" style="background:linear-gradient(135deg,#059669,#34d399);" onclick="selectColorTheme('green')"></div>
+                    <div class="theme-dot" data-theme="pink" style="background:linear-gradient(135deg,#db2777,#f472b6);" onclick="selectColorTheme('pink')"></div>
+                    <div class="theme-dot" data-theme="orange" style="background:linear-gradient(135deg,#ea580c,#fb923c);" onclick="selectColorTheme('orange')"></div>
+                    <div class="theme-dot" data-theme="teal" style="background:linear-gradient(135deg,#0d9488,#2dd4bf);" onclick="selectColorTheme('teal')"></div>
+                </div>
+            </div>
+            <div class="info-row" style="border-bottom: none; padding-bottom: 0;">
+                <button class="btn btn-secondary" style="flex:1;" onclick="openChangePin()">🔑 Change PIN</button>
             </div>
             <div class="panel-actions">
                 <button class="btn btn-danger" onclick="logoutAccount();closePanel();">🚪 Logout</button>
@@ -2004,17 +2445,40 @@
         </div>
     </div>
 
-    <!-- ===== INSTALL BANNER (bottom) ===== -->
-    <div class="install-banner" id="installBanner">
-        <span class="message">📲 Install SplitWise App</span>
-        <button class="btn btn-primary" id="installBtn">Install</button>
-        <button class="btn-close" id="installClose">✕</button>
+    <!-- ===== CHANGE PIN MODAL ===== -->
+    <div class="modal-overlay" id="changePinModal">
+        <div class="modal">
+            <h2 class="modal-title">🔑 Change PIN</h2>
+            <p class="modal-subtitle">Enter your current PIN and set a new one.</p>
+            <div class="form-group"><label>Current PIN</label><div class="pin-input-wrapper"><input type="password" id="oldPin" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]*" /></div></div>
+            <div class="form-group"><label>New PIN</label><div class="pin-input-wrapper"><input type="password" id="newPin" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]*" /></div></div>
+            <div class="form-group"><label>Confirm New PIN</label><div class="pin-input-wrapper"><input type="password" id="newPinConfirm" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]*" /></div></div>
+            <div class="error-msg" id="pinChangeError"></div>
+            <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('changePinModal')">Cancel</button><button class="btn btn-primary" onclick="changePin()">Update PIN</button></div>
+        </div>
     </div>
 
+    <!-- ===== INSTALL OVERLAY ===== -->
+    <div class="install-overlay" id="installOverlay">
+        <div class="install-card">
+            <div class="install-icon">📲</div>
+            <h3>Install SplitWise</h3>
+            <p>Get the full app experience with one-tap access from your home screen.</p>
+            <div class="steps" id="installSteps">
+                <strong>Android / Chrome:</strong> Tap the menu ⋮ → "Add to Home screen"<br />
+                <strong>iOS / Safari:</strong> Tap the share icon 📤 → "Add to Home Screen"<br />
+                <strong>Desktop:</strong> Click the install icon in the address bar or use the menu.
+            </div>
+            <button class="btn-close-install" onclick="closeInstallOverlay()">Got it</button>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
     <!-- ===== JAVASCRIPT ===== -->
+    <!-- ================================================================ -->
     <script>
         // ================================================================
-        // PWA MANIFEST (inline via blob URL)
+        // PWA MANIFEST
         // ================================================================
         (function registerManifest() {
             const manifest = {
@@ -2026,27 +2490,17 @@
                 orientation: "portrait",
                 background_color: "#0b0d1a",
                 theme_color: "#7c3aed",
-                icons: [{
-                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%237c3aed'/%3E%3Ctext x='256' y='340' font-size='280' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
-                    sizes: "512x512",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                }, {
-                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%237c3aed'/%3E%3Ctext x='96' y='128' font-size='100' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
-                    sizes: "192x192",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                }]
+                icons: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%237c3aed'/%3E%3Ctext x='256' y='340' font-size='280' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
+                        sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%237c3aed'/%3E%3Ctext x='96' y='128' font-size='100' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
+                        sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }
+                ]
             };
             try {
                 const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
-                const link = document.getElementById('manifestLink');
-                if (link) link.href = url;
-                console.log('✅ PWA manifest registered via blob URL');
-            } catch (e) {
-                console.warn('⚠️ Could not register manifest:', e);
-            }
+                document.getElementById('manifestLink').href = url;
+            } catch (_) {}
         })();
 
         // ================================================================
@@ -2056,19 +2510,17 @@
         let data = { subjects: [] };
         let currentSubjectId = null;
         let currentLanguage = 'en';
-        let settings = { rounding: 2, viewMode: 'grid', idleTimeout: 5 };
+        let settings = { rounding: 2, viewMode: 'grid', idleTimeout: 5, colorTheme: 'purple' };
         let inactivityTimer;
         let noteTimeout;
         let deferredPrompt = null;
 
         const USERS_COLLECTION = 'users';
 
-        function getUserDocRef(username) {
-            return db.collection(USERS_COLLECTION).doc(username);
-        }
+        function getUserDocRef(username) { return db.collection(USERS_COLLECTION).doc(username); }
 
         // ================================================================
-        // ACCOUNT: SIGNUP
+        // ACCOUNT
         // ================================================================
         async function createAccount() {
             const name = document.getElementById('accName').value.trim();
@@ -2076,70 +2528,49 @@
             const pin = document.getElementById('accPin').value.trim();
             const pinConfirm = document.getElementById('accPinConfirm').value.trim();
             const errorEl = document.getElementById('accError');
-
             if (!name) { errorEl.textContent = 'Please enter your name.'; return; }
             if (!username) { errorEl.textContent = 'Please choose a username.'; return; }
             if (pin.length !== 6 || !/^\d{6}$/.test(pin)) { errorEl.textContent = 'PIN must be exactly 6 digits.'; return; }
             if (pin !== pinConfirm) { errorEl.textContent = 'PINs do not match.'; return; }
-
             errorEl.textContent = '';
-
             try {
                 const doc = await getUserDocRef(username).get();
-                if (doc.exists) {
-                    errorEl.textContent = 'Username already taken. Please choose another.';
-                    return;
-                }
-
+                if (doc.exists) { errorEl.textContent = 'Username already taken.'; return; }
                 await getUserDocRef(username).set({
-                    name: name,
+                    name,
                     avatar: selectedAvatar,
-                    pin: pin,
+                    pin,
                     data: { subjects: [] },
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-
                 currentUser = { username, name, avatar: selectedAvatar, data: { subjects: [] } };
                 data = { subjects: [] };
                 showToast('✅ Account created successfully!');
                 unlockApp(currentUser);
-            } catch (err) {
-                errorEl.textContent = 'Error: ' + err.message;
-                console.error(err);
-            }
+            } catch (err) { errorEl.textContent = 'Error: ' + err.message;
+                console.error(err); }
         }
 
-        // ================================================================
-        // ACCOUNT: LOGIN
-        // ================================================================
         async function loginUser() {
             const username = document.getElementById('loginUsername').value.trim();
             const pin = document.getElementById('loginPin').value.trim();
             const errorEl = document.getElementById('loginError');
-
             if (!username) { errorEl.textContent = 'Please enter your username.'; return; }
             if (pin.length !== 6 || !/^\d{6}$/.test(pin)) { errorEl.textContent = 'Valid 6-digit PIN required.'; return; }
-
             errorEl.textContent = '';
-
             try {
                 const doc = await getUserDocRef(username).get();
-                if (!doc.exists) {
-                    errorEl.textContent = 'User not found. Please sign up first.';
-                    return;
-                }
-
+                if (!doc.exists) { errorEl.textContent = 'User not found. Please sign up first.'; return; }
                 const userData = doc.data();
                 if (userData.pin !== pin) {
-                    errorEl.textContent = '❌ Incorrect PIN. Please try again.';
+                    errorEl.textContent = '❌ Incorrect PIN.';
                     document.getElementById('loginPin').value = '';
                     updatePinDots('loginPin', 'loginPinDots');
                     document.getElementById('loginPin').focus();
                     return;
                 }
-
                 currentUser = {
-                    username: username,
+                    username,
                     name: userData.name || username,
                     avatar: userData.avatar || '🧑',
                     data: userData.data || { subjects: [] }
@@ -2148,26 +2579,17 @@
                 if (!data.subjects) data.subjects = [];
                 showToast(`👋 Welcome back, ${currentUser.name}!`);
                 unlockApp(currentUser);
-            } catch (err) {
-                errorEl.textContent = 'Error: ' + err.message;
-                console.error(err);
-            }
+            } catch (err) { errorEl.textContent = 'Error: ' + err.message;
+                console.error(err); }
         }
 
-        // ================================================================
-        // SAVE DATA TO FIREBASE
-        // ================================================================
         async function saveDataToFirebase() {
             if (!currentUser) return;
             try {
-                await getUserDocRef(currentUser.username).update({
-                    data: data
-                });
+                await getUserDocRef(currentUser.username).update({ data });
                 currentUser.data = data;
-            } catch (err) {
-                console.error('Save error:', err);
-                showToast('⚠️ Failed to save data to cloud.', 'error');
-            }
+            } catch (err) { console.error('Save error:', err);
+                showToast('⚠️ Failed to save data.', 'error'); }
         }
 
         // ================================================================
@@ -2177,10 +2599,8 @@
             document.getElementById('accountCreateOverlay').classList.remove('active');
             document.getElementById('loginOverlay').classList.remove('active');
             document.getElementById('app').classList.add('visible');
-
             renderAvatarElement(document.getElementById('headerAvatar'), user.avatar);
             document.getElementById('headerName').textContent = user.name || 'User';
-
             currentSubjectId = null;
             updateUI();
             renderSubjects();
@@ -2188,8 +2608,12 @@
             showToast(`👋 Welcome, ${user.name}!`);
             history.pushState({ view: 'subjects' }, '');
             resetInactivityTimer();
-            // show install option if available
-            updateInstallUI();
+            // Update panel
+            document.getElementById('panelName').textContent = user.name || 'User';
+            document.getElementById('panelUsername').textContent = user.username || '—';
+            renderPanelAvatar();
+            const savedTheme = localStorage.getItem('splitwise_color_theme') || 'purple';
+            selectColorTheme(savedTheme, true);
         }
 
         function lockApp() {
@@ -2232,7 +2656,7 @@
         }
 
         // ================================================================
-        // AVATAR
+        // AVATAR (Emoji only, no upload)
         // ================================================================
         const AVATARS = ['🧑', '👩', '🧑‍💻', '👩‍💻', '🧑‍🎤', '👨‍🎤', '🧑‍🚀', '👩‍🚀', '🧑‍🎓', '👩‍🎓', '🧑‍🍳', '👩‍🍳', '🧑‍🏫', '👩‍🏫', '🧑‍💼', '👩‍💼', '🧑‍🔬', '👩‍🔬', '🧑‍🎨', '👩‍🎨', '🦊', '🐼', '🐨', '🦁', '🐯', '🐱', '🐶', '🐺', '🦄', '🐉', '🦋', '🌟', '🌈', '🔥', '💎', '🎯'];
         let selectedAvatar = '🧑';
@@ -2256,6 +2680,30 @@
             document.getElementById('avatarPreviewName').textContent = selectedAvatar || '🧑';
         }
 
+        function renderAvatarElement(element, avatarData) {
+            element.innerHTML = '';
+            if (avatarData && avatarData.startsWith('data:image')) {
+                const img = document.createElement('img');
+                img.src = avatarData;
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '50%';
+                element.appendChild(img);
+            } else {
+                element.textContent = avatarData || '🧑';
+                element.style.fontSize = '28px';
+                element.style.display = 'flex';
+                element.style.alignItems = 'center';
+                element.style.justifyContent = 'center';
+            }
+        }
+
+        function renderPanelAvatar() {
+            const el = document.getElementById('panelAvatar');
+            if (currentUser) renderAvatarElement(el, currentUser.avatar);
+        }
+
         // ================================================================
         // PIN HELPERS
         // ================================================================
@@ -2267,30 +2715,17 @@
         function updatePinDots(inputId, dotsId) {
             const input = document.getElementById(inputId);
             const dots = document.getElementById(dotsId);
+            if (!dots) return;
             const val = input.value || '';
             const spans = dots.querySelectorAll('span');
             spans.forEach((span, i) => span.classList.toggle('filled', i < val.length));
         }
 
         // ================================================================
-        // THEME & SETTINGS
+        // THEME & COLOR THEMES
         // ================================================================
         const THEME_KEY = 'splitwise_theme';
-        const SETTINGS_KEY = 'splitwise_settings';
-
-        function getDefaultSettings() {
-            return { rounding: 2, viewMode: 'grid', idleTimeout: 5 };
-        }
-
-        function getSettings() {
-            try {
-                const raw = localStorage.getItem(SETTINGS_KEY);
-                if (raw) { const parsed = JSON.parse(raw); return { ...getDefaultSettings(), ...parsed }; }
-            } catch (_) {}
-            return getDefaultSettings();
-        }
-
-        function saveSettings(settings) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+        const COLOR_THEME_KEY = 'splitwise_color_theme';
 
         function getTheme() { return localStorage.getItem(THEME_KEY) || 'dark'; }
 
@@ -2304,6 +2739,66 @@
         function toggleTheme() { const current = getTheme();
             setTheme(current === 'dark' ? 'light' : 'dark'); }
 
+        function getColorTheme() { return localStorage.getItem(COLOR_THEME_KEY) || 'purple'; }
+
+        function selectColorTheme(theme, silent) {
+            document.documentElement.className = document.documentElement.className
+                .split(' ').filter(c => !c.startsWith('theme-')).join(' ');
+            document.documentElement.classList.add('theme-' + theme);
+            localStorage.setItem(COLOR_THEME_KEY, theme);
+            document.querySelectorAll('.theme-dot').forEach(el => {
+                el.classList.toggle('active', el.dataset.theme === theme);
+            });
+            document.getElementById('panelThemeSelect').value = theme;
+            const glowMap = {
+                purple: 'rgba(124,58,237,0.3)',
+                blue: 'rgba(37,99,235,0.3)',
+                green: 'rgba(5,150,105,0.3)',
+                pink: 'rgba(219,39,119,0.3)',
+                orange: 'rgba(234,88,12,0.3)',
+                teal: 'rgba(13,148,136,0.3)'
+            };
+            document.documentElement.style.setProperty('--glow-color', glowMap[theme] || 'rgba(124,58,237,0.3)');
+            if (!silent) showToast('🎨 Theme updated!');
+        }
+
+        function applyThemeFromSelect(value) { selectColorTheme(value); }
+
+        // ================================================================
+        // CHANGE PIN
+        // ================================================================
+        function openChangePin() {
+            document.getElementById('oldPin').value = '';
+            document.getElementById('newPin').value = '';
+            document.getElementById('newPinConfirm').value = '';
+            document.getElementById('pinChangeError').textContent = '';
+            openModal('changePinModal');
+        }
+
+        async function changePin() {
+            const old = document.getElementById('oldPin').value.trim();
+            const newPin = document.getElementById('newPin').value.trim();
+            const confirm = document.getElementById('newPinConfirm').value.trim();
+            const errorEl = document.getElementById('pinChangeError');
+            if (!currentUser) { errorEl.textContent = 'Not logged in.'; return; }
+            if (!old || old.length !== 6 || !/^\d{6}$/.test(old)) { errorEl.textContent = 'Enter valid current PIN.'; return; }
+            if (!newPin || newPin.length !== 6 || !/^\d{6}$/.test(newPin)) { errorEl.textContent = 'New PIN must be 6 digits.';
+                return; }
+            if (newPin !== confirm) { errorEl.textContent = 'PINs do not match.'; return; }
+            try {
+                const doc = await getUserDocRef(currentUser.username).get();
+                if (!doc.exists) { errorEl.textContent = 'User not found.'; return; }
+                const userData = doc.data();
+                if (userData.pin !== old) { errorEl.textContent = '❌ Current PIN is incorrect.'; return; }
+                await getUserDocRef(currentUser.username).update({ pin: newPin });
+                closeModal('changePinModal');
+                showToast('✅ PIN changed successfully!');
+            } catch (err) { errorEl.textContent = 'Error: ' + err.message; }
+        }
+
+        // ================================================================
+        // INACTIVITY
+        // ================================================================
         function resetInactivityTimer() {
             clearTimeout(inactivityTimer);
             if (settings.idleTimeout > 0) {
@@ -2317,28 +2812,23 @@
                 }, settings.idleTimeout * 60 * 1000);
             }
         }
-
         document.addEventListener('click', resetInactivityTimer);
         document.addEventListener('touchstart', resetInactivityTimer);
         document.addEventListener('keydown', resetInactivityTimer);
 
         // ================================================================
-        // DATA LAYER (with Firebase sync)
+        // DATA LAYER
         // ================================================================
-        function saveData() {
-            saveDataToFirebase();
-            updateUI();
-        }
+        function saveData() { saveDataToFirebase();
+            updateUI(); }
 
         function updateUI() {
             renderSubjects();
             renderOverallSummary();
             if (currentSubjectId) {
                 const sub = data.subjects.find(s => s.id === currentSubjectId);
-                if (sub) {
-                    renderDetail(currentSubjectId);
-                    renderSettlementLog(currentSubjectId);
-                } else {
+                if (sub) { renderDetail(currentSubjectId);
+                    renderSettlementLog(currentSubjectId); } else {
                     currentSubjectId = null;
                     document.getElementById('detailView').classList.add('hidden');
                     document.getElementById('subjectsView').classList.remove('hidden');
@@ -2483,7 +2973,8 @@
         function updateI18n() {
             document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n');
                 el.textContent = t(key); });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key = el.getAttribute('data-i18n-placeholder');
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key = el.getAttribute(
+                'data-i18n-placeholder');
                 el.placeholder = t(key); });
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang ===
                 currentLanguage));
@@ -2494,10 +2985,8 @@
             currentLanguage = lang;
             document.documentElement.lang = lang;
             updateI18n();
-            if (currentSubjectId) {
-                renderDetail(currentSubjectId);
-                renderSettlementLog(currentSubjectId);
-            }
+            if (currentSubjectId) { renderDetail(currentSubjectId);
+                renderSettlementLog(currentSubjectId); }
             renderSubjects();
             renderOverallSummary();
             saveData();
@@ -2528,15 +3017,18 @@
         function openModal(id) { document.getElementById(id).classList.add('active');
             document.body.style.overflow = 'hidden'; }
 
-        function closeModal(id) { document.getElementById(id).classList.remove('active');
-            document.body.style.overflow = ''; }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+            if (id === 'createModal' && history.state && history.state.view === 'modal') { history.back(); }
+        }
 
         function toggleViewMode() {
             const current = settings.viewMode;
             settings.viewMode = current === 'grid' ? 'list' : 'grid';
-            saveSettings(settings);
+            localStorage.setItem('splitwise_settings', JSON.stringify(settings));
             document.getElementById('subjectsGrid').className = settings.viewMode === 'grid' ? 'subjects-grid' :
-            'subjects-list';
+                'subjects-list';
             document.getElementById('viewToggleBtn').textContent = settings.viewMode === 'grid' ? '📋' : '📊';
             renderSubjects();
         }
@@ -2547,9 +3039,7 @@
         function getAllPersonNames() {
             if (!data || !data.subjects) return [];
             const names = new Set();
-            data.subjects.forEach(sub => {
-                sub.people.forEach(p => { if (p.name) names.add(p.name); });
-            });
+            data.subjects.forEach(sub => { sub.people.forEach(p => { if (p.name) names.add(p.name); }); });
             return Array.from(names);
         }
 
@@ -2572,32 +3062,42 @@
         }
 
         // ================================================================
-        // OVERALL SUMMARY
+        // OVERALL SUMMARY (Enhanced: Who Owes Whom auto-removes settled)
         // ================================================================
+        let currentSummaryTab = 'balances';
+
+        function switchSummaryTab(tab) {
+            currentSummaryTab = tab;
+            document.querySelectorAll('.summary-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab ===
+            tab));
+            renderOverallSummary();
+        }
+
         function renderOverallSummary() {
             const container = document.getElementById('overallSummary');
-            const body = document.getElementById('overallSummaryBody');
             if (!data || !data.subjects || data.subjects.length === 0) { container.classList.add('hidden'); return; }
+            container.classList.remove('hidden');
 
+            const content = document.getElementById('summaryContent');
+            if (currentSummaryTab === 'balances') renderBalancesTab(content);
+            else if (currentSummaryTab === 'debts') renderDebtsTab(content);
+            else if (currentSummaryTab === 'monthly') renderMonthlyTab(content);
+        }
+
+        function renderBalancesTab(content) {
             const personMap = new Map();
             data.subjects.forEach(sub => {
                 sub.people.forEach(p => {
-                    if (!personMap.has(p.name)) personMap.set(p.name, { total: 0 });
-                });
-            });
-            data.subjects.forEach(sub => {
-                sub.people.forEach(p => {
+                    if (!personMap.has(p.name)) personMap.set(p.name, { total: 0, paid: 0 });
                     const total = getPersonTotal(p);
-                    const entry = personMap.get(p.name);
-                    if (entry) entry.total += total;
+                    personMap.get(p.name).total += total;
                 });
             });
-
             let rows = '';
             let grandTotal = 0;
             personMap.forEach((entry, name) => {
-                const balance = entry.total;
                 grandTotal += entry.total;
+                const balance = entry.total;
                 let balanceClass = 'amount-zero',
                     balanceText = '₹0';
                 if (Math.abs(balance) < 0.005) { balanceText = '₹0';
@@ -2609,8 +3109,122 @@
             });
             rows +=
                 `<tr style="border-top:2px solid var(--border-glass);font-weight:600;"><td><strong>${t('total')}</strong></td><td>₹${fmt(grandTotal)}</td><td></td></tr>`;
-            body.innerHTML = rows;
-            container.classList.remove('hidden');
+            content.innerHTML = `
+                        <div class="summary-table-wrap">
+                            <table>
+                                <thead><tr><th>${t('person')}</th><th>${t('totalPaid')}</th><th>${t('balance')}</th></tr></thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+        }
+
+        function renderDebtsTab(content) {
+            // Calculate effective balance: only unsettled amounts matter
+            const effectiveBalance = new Map();
+
+            data.subjects.forEach(sub => {
+                if (sub.people.length < 2) return;
+                const total = sub.people.reduce((s, p) => s + getPersonTotal(p), 0);
+                if (total === 0) return;
+                const share = total / sub.people.length;
+
+                sub.people.forEach(p => {
+                    const paid = getPersonTotal(p);
+                    const diff = paid - share;
+                    // Only consider if NOT settled
+                    if (!p.isSettled) {
+                        if (!effectiveBalance.has(p.name)) effectiveBalance.set(p.name, 0);
+                        effectiveBalance.set(p.name, effectiveBalance.get(p.name) + diff);
+                    }
+                });
+            });
+
+            // Separate debtors (negative) and creditors (positive)
+            const debtors = [];
+            const creditors = [];
+            for (const [name, bal] of effectiveBalance) {
+                if (Math.abs(bal) < 0.01) continue;
+                if (bal < 0) debtors.push({ name, amount: -bal });
+                else creditors.push({ name, amount: bal });
+            }
+
+            debtors.sort((a, b) => b.amount - a.amount);
+            creditors.sort((a, b) => b.amount - a.amount);
+
+            const debts = [];
+            let i = 0,
+                j = 0;
+            while (i < debtors.length && j < creditors.length) {
+                const debtor = debtors[i];
+                const creditor = creditors[j];
+                const amount = Math.min(debtor.amount, creditor.amount);
+                if (amount > 0.01) {
+                    debts.push({ from: debtor.name, to: creditor.name, amount });
+                }
+                debtor.amount -= amount;
+                creditor.amount -= amount;
+                if (debtor.amount < 0.01) i++;
+                if (creditor.amount < 0.01) j++;
+            }
+
+            let html = '';
+            if (debts.length === 0) {
+                html = `<div style="color:var(--text-muted);padding:16px;text-align:center;">✅ All pending debts are cleared!</div>`;
+            } else {
+                html = `<div class="debt-tree">`;
+                debts.forEach(d => {
+                    html += `
+                        <div class="debt-item">
+                            <span>
+                                <strong>${escapeHtml(d.from)}</strong>
+                                <span class="debt-arrow">→</span>
+                                <strong>${escapeHtml(d.to)}</strong>
+                            </span>
+                            <span>
+                                <span class="amount-negative">₹${fmt(d.amount)}</span>
+                                <span class="status-badge-sm pending">Pending</span>
+                            </span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            content.innerHTML = html;
+        }
+
+        function renderMonthlyTab(content) {
+            const monthly = new Map();
+            data.subjects.forEach(sub => {
+                const date = sub.date || '';
+                const monthKey = date.substring(0, 7);
+                if (!monthKey) return;
+                const total = sub.people.reduce((s, p) => s + getPersonTotal(p), 0);
+                if (!monthly.has(monthKey)) monthly.set(monthKey, 0);
+                monthly.set(monthKey, monthly.get(monthKey) + total);
+            });
+            const sorted = Array.from(monthly.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+            if (sorted.length === 0) {
+                content.innerHTML =
+                `<div style="color:var(--text-muted);padding:16px;text-align:center;">No monthly data yet.</div>`;
+                return;
+            }
+            const maxVal = Math.max(...sorted.map(([_, v]) => v), 1);
+            let html = `<div class="monthly-breakdown">`;
+            sorted.forEach(([month, total]) => {
+                const pct = (total / maxVal) * 100;
+                const displayMonth = new Date(month + '-01').toLocaleDateString(undefined, { month: 'long',
+                    year: 'numeric' });
+                html += `
+                            <div class="month-item">
+                                <span style="font-weight:500;min-width:100px;">${displayMonth}</span>
+                                <div class="month-bar"><div class="fill" style="width:${pct}%;"></div></div>
+                                <span style="font-weight:600;min-width:70px;text-align:right;">₹${fmt(total)}</span>
+                            </div>
+                        `;
+            });
+            html += `</div>`;
+            content.innerHTML = html;
         }
 
         // ================================================================
@@ -2656,20 +3270,20 @@
                     if (due < today) overdueBadge = `<span class="overdue-badge">⚠️ Overdue</span>`;
                 }
                 return `
-                                <div class="subject-card glass animate-in" style="animation-delay:${(idx * 0.04)}s;" onclick="openSubject('${sub.id}')">
-                                    ${!isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
-                                    <div class="card-icon">${icon}</div>
-                                    <div class="card-title">${escapeHtml(sub.name)} ${overdueBadge}</div>
-                                    <div class="card-meta">
-                                        <span>👤 ${count} ${t('peopleCount')}</span>
-                                        <span>💰 ₹${fmt(total)}</span>
-                                        ${dateStr ? `<span>📅 ${dateStr}</span>` : ''}
-                                        ${isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
-                                    </div>
-                                    <div style="margin-top:4px;">${tags}</div>
-                                    <div style="margin-top:6px;"><span class="card-badge">${t(sub.type) || sub.type}</span></div>
+                            <div class="subject-card animate-in" style="animation-delay:${(idx * 0.04)}s;" onclick="openSubject('${sub.id}')">
+                                ${!isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
+                                <div class="card-icon">${icon}</div>
+                                <div class="card-title">${escapeHtml(sub.name)} ${overdueBadge}</div>
+                                <div class="card-meta">
+                                    <span>👤 ${count} ${t('peopleCount')}</span>
+                                    <span>💰 ₹${fmt(total)}</span>
+                                    ${dateStr ? `<span>📅 ${dateStr}</span>` : ''}
+                                    ${isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
                                 </div>
-                            `;
+                                <div style="margin-top:4px;">${tags}</div>
+                                <div style="margin-top:6px;"><span class="card-badge">${t(sub.type) || sub.type}</span></div>
+                            </div>
+                        `;
             }).join('');
         }
 
@@ -2745,7 +3359,6 @@
             document.getElementById('detailDate').textContent = sub.date ? new Date(sub.date).toLocaleDateString() : '';
             document.getElementById('peopleCount').textContent = `${sub.people.length} ${t('peopleCount')}`;
             document.getElementById('subjectNotes').value = sub.notes || '';
-
             document.getElementById('subjectDueDate').value = sub.dueDate || '';
             document.getElementById('subjectTags').value = (sub.tags || []).join(', ');
 
@@ -2769,37 +3382,37 @@
                     const total = getPersonTotal(p);
                     const expensesHtml = (p.expenses || []).map((e, ei) =>
                         `<div class="expense-item">
-                                        <span class="expense-cat">${escapeHtml(e.category || 'General')}</span>
-                                        <span class="expense-amount">₹${fmt(e.amount)}</span>
-                                        <div class="expense-actions">
-                                            <button onclick="editExpense('${p.id}', ${ei})" title="Edit">✏️</button>
-                                            <button onclick="removeExpense('${p.id}', ${ei})" title="Remove">✕</button>
-                                        </div>
-                                    </div>`
+                                    <span class="expense-cat">${escapeHtml(e.category || 'General')}</span>
+                                    <span class="expense-amount">₹${fmt(e.amount)}</span>
+                                    <div class="expense-actions">
+                                        <button onclick="editExpense('${p.id}', ${ei})" title="Edit">✏️</button>
+                                        <button onclick="removeExpense('${p.id}', ${ei})" title="Remove">✕</button>
+                                    </div>
+                                </div>`
                     ).join('');
                     return `
-                                    <div class="person-card animate-in" style="animation-delay:${(idx * 0.04)}s;">
-                                        <div class="person-header">
-                                            <div class="person-info">
-                                                <div class="person-avatar" style="background:${color};">${initial}</div>
-                                                <span class="person-name">${escapeHtml(p.name)}</span>
-                                            </div>
-                                            <span class="person-total">Total: ₹${fmt(total)}</span>
-                                            <div class="person-actions">
-                                                <button class="person-edit" onclick="editPerson('${p.id}')" title="Edit" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;">✏️</button>
-                                                <button class="person-remove" onclick="removePerson('${p.id}')" title="${t('delete')}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button>
-                                            </div>
+                                <div class="person-card animate-in" style="animation-delay:${(idx * 0.04)}s;">
+                                    <div class="person-header">
+                                        <div class="person-info">
+                                            <div class="person-avatar" style="background:${color};">${initial}</div>
+                                            <span class="person-name">${escapeHtml(p.name)}</span>
                                         </div>
-                                        <div class="expense-list">
-                                            ${expensesHtml}
-                                            <div class="add-expense-row">
-                                                <input type="text" placeholder="Category" class="expense-cat-input" />
-                                                <input type="number" placeholder="Amount" class="expense-amt-input" step="0.01" min="0" />
-                                                <button class="btn btn-secondary btn-sm" onclick="addExpense(event, '${p.id}')">+ Add</button>
-                                            </div>
+                                        <span class="person-total">Total: ₹${fmt(total)}</span>
+                                        <div class="person-actions">
+                                            <button class="person-edit" onclick="editPerson('${p.id}')" title="Edit" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;">✏️</button>
+                                            <button class="person-remove" onclick="removePerson('${p.id}')" title="${t('delete')}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button>
                                         </div>
                                     </div>
-                                `;
+                                    <div class="expense-list">
+                                        ${expensesHtml}
+                                        <div class="add-expense-row">
+                                            <input type="text" placeholder="Category" class="expense-cat-input" />
+                                            <input type="number" placeholder="Amount" class="expense-amt-input" step="0.01" min="0" />
+                                            <button class="btn btn-secondary btn-sm" onclick="addExpense(event, '${p.id}')">+ Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
                 }).join('');
             }
             document.getElementById('resultsSection').classList.add('hidden');
@@ -2928,7 +3541,6 @@
             if (sub.people.some(p => p.name.toLowerCase() === name.toLowerCase())) { showToast(t('duplicateName'),
                     'error');
                 nameInput.focus(); return; }
-
             sub.people.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, expenses: [],
                 isSettled: false });
             saveData();
@@ -2983,6 +3595,8 @@
             renderSettlementLog(currentSubjectId);
             calculateSplit();
             showToast(`✅ ${person.name} marked as Paid!`);
+            // Re-render overall summary to update debts
+            renderOverallSummary();
         }
 
         function calculateSplit() {
@@ -3044,16 +3658,16 @@
                     amountDisplay = `<span class="amount-settled">Settled</span>`;
                 }
                 return `
-                                <tr>
-                                    <td><strong>${escapeHtml(p.name)}</strong></td>
-                                    <td>₹${fmt(p.paid)}</td>
-                                    <td>
-                                        <span class="status-badge ${statusClass}">${statusText}</span>
-                                        ${amountDisplay ? ` ${amountDisplay}` : ''}
-                                        ${settleButton}
-                                    </td>
-                                </tr>
-                            `;
+                            <tr>
+                                <td><strong>${escapeHtml(p.name)}</strong></td>
+                                <td>₹${fmt(p.paid)}</td>
+                                <td>
+                                    <span class="status-badge ${statusClass}">${statusText}</span>
+                                    ${amountDisplay ? ` ${amountDisplay}` : ''}
+                                    ${settleButton}
+                                </td>
+                            </tr>
+                        `;
             }).join('');
         }
 
@@ -3096,8 +3710,8 @@
             });
             svg.innerHTML = paths.map(p => p.path).join('');
             legend.innerHTML = paths.map(p =>
-                    `<div class="legend-item"><span class="color-dot" style="background:${p.color};"></span><span class="legend-label">${escapeHtml(p.label)}</span><span class="legend-pct">${(p.pct * 100).toFixed(1)}%</span><span style="color:var(--text-muted);font-size:11px;">₹${fmt(p.paid)}</span></div>`
-                ).join('');
+                `<div class="legend-item"><span class="color-dot" style="background:${p.color};"></span><span class="legend-label">${escapeHtml(p.label)}</span><span class="legend-pct">${(p.pct * 100).toFixed(1)}%</span><span style="color:var(--text-muted);font-size:11px;">₹${fmt(p.paid)}</span></div>`
+            ).join('');
         }
 
         // ================================================================
@@ -3130,15 +3744,15 @@
                     `<div class="expense-row"><span class="cat">${escapeHtml(e.category || 'General')}</span><span class="amt">₹${fmt(e.amount)}</span></div>`
                 ).join('');
                 html += `
-                                <div class="person-card">
-                                    <div class="person-name">${escapeHtml(p.name)}</div>
-                                    ${expensesHtml}
-                                    <div class="person-total-share">
-                                        <span>Total: ₹${fmt(paid)}</span>
-                                        <span class="person-status ${statusClass}">${statusText}</span>
-                                    </div>
+                            <div class="person-card">
+                                <div class="person-name">${escapeHtml(p.name)}</div>
+                                ${expensesHtml}
+                                <div class="person-total-share">
+                                    <span>Total: ₹${fmt(paid)}</span>
+                                    <span class="person-status ${statusClass}">${statusText}</span>
                                 </div>
-                            `;
+                            </div>
+                        `;
             });
             listContainer.innerHTML = html;
 
@@ -3171,178 +3785,103 @@
         }
 
         // ================================================================
-        // NATIVE BACK BUTTON
+        // NATIVE BACK
         // ================================================================
         function handleBackNavigation() {
             if (document.getElementById('createModal').classList.contains('active')) { closeModal('createModal'); return true; }
             if (document.getElementById('accountPanel').classList.contains('active')) { closePanel(); return true; }
+            if (document.getElementById('changePinModal').classList.contains('active')) { closeModal('changePinModal');
+                return true; }
+            if (document.getElementById('installOverlay').classList.contains('active')) { closeInstallOverlay(); return true; }
             if (!document.getElementById('detailView').classList.contains('hidden')) { goBack(); return true; }
             return false;
         }
-
-        window.addEventListener('popstate', (e) => { handleBackNavigation(); });
-
-        // Override functions to maintain history
-        const originalGoBack = goBack;
-        goBack = function() { originalGoBack();
-            history.pushState({ view: 'subjects' }, ''); };
-        const originalOpenSubject = openSubject;
-        openSubject = function(id) { originalOpenSubject(id);
-            history.pushState({ view: 'detail' }, ''); };
-        const originalOpenCreateSubject = openCreateSubject;
-        openCreateSubject = function() { originalOpenCreateSubject();
-            history.pushState({ view: 'modal' }, ''); };
-        const originalCloseModal = closeModal;
-        closeModal = function(id) { originalCloseModal(id); if (id === 'createModal' && history.state && history.state.view ===
-                'modal') { history.back(); } };
+        window.addEventListener('popstate', () => { handleBackNavigation(); });
 
         // ================================================================
         // ACCOUNT PANEL
         // ================================================================
         function openAccountPanel() {
             if (!currentUser) return;
-            renderPanelAvatar();
             document.getElementById('panelName').textContent = currentUser.name || '—';
+            document.getElementById('panelUsername').textContent = currentUser.username || '—';
+            renderPanelAvatar();
+            const theme = getColorTheme();
+            document.getElementById('panelThemeSelect').value = theme;
+            document.querySelectorAll('.theme-dot').forEach(el => {
+                el.classList.toggle('active', el.dataset.theme === theme);
+            });
             document.getElementById('accountPanel').classList.add('active');
         }
 
         function closePanel() { document.getElementById('accountPanel').classList.remove('active'); }
 
-        function renderPanelAvatar() {
-            if (currentUser) {
-                renderAvatarElement(document.getElementById('panelAvatar'), currentUser.avatar);
-                document.getElementById('panelName').textContent = currentUser.name || '—';
-            }
-        }
-
-        function renderAvatarElement(element, avatarData) {
-            element.innerHTML = '';
-            if (avatarData && avatarData.startsWith('data:image')) {
-                const img = document.createElement('img');
-                img.src = avatarData;
-                img.style.width = '100%';
-                img.style.height = '100%';
-                img.style.objectFit = 'cover';
-                img.style.borderRadius = '50%';
-                element.appendChild(img);
-            } else {
-                element.textContent = avatarData || '🧑';
-                element.style.fontSize = '28px';
-                element.style.display = 'flex';
-                element.style.alignItems = 'center';
-                element.style.justifyContent = 'center';
-            }
-        }
-
         // ================================================================
-        // PWA INSTALL
+        // INSTALL
         // ================================================================
-        const installBannerEl = document.getElementById('installBanner');
-        const installHeaderBtn = document.getElementById('installHeaderBtn');
-
-        function isAppInstalled() {
-            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        }
-
-        function updateInstallUI() {
-            if (isAppInstalled()) {
-                installBannerEl.classList.remove('show');
-                installHeaderBtn.classList.remove('show');
+        function handleInstallClick() {
+            if (deferredPrompt) {
+                try {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(({ outcome }) => {
+                        if (outcome === 'accepted') showToast('✅ Installing SplitWise...');
+                        else showToast('Installation cancelled.');
+                        deferredPrompt = null;
+                    });
+                } catch (err) {
+                    showToast('⚠️ Could not start install.', 'error');
+                    showInstallOverlay();
+                }
                 return;
             }
-            // Show if we have a deferred prompt OR if the user hasn't dismissed it
-            if (deferredPrompt) {
-                installBannerEl.classList.add('show');
-                installHeaderBtn.classList.add('show');
+
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                showToast('✅ App already installed!');
+                return;
+            }
+
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) { showInstallOverlay(); return; }
+            showInstallOverlay();
+        }
+
+        function showInstallOverlay() {
+            const overlay = document.getElementById('installOverlay');
+            overlay.classList.add('active');
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isAndroid = /Android/.test(navigator.userAgent);
+            const steps = document.getElementById('installSteps');
+            if (isIOS) {
+                steps.innerHTML =
+                    `<strong>iOS / Safari:</strong> Tap the share icon 📤 → "Add to Home Screen"<br />Then open SplitWise from your home screen.`;
+            } else if (isAndroid) {
+                steps.innerHTML =
+                    `<strong>Android / Chrome:</strong> Tap the menu ⋮ → "Add to Home screen"<br />Or use the install prompt that appears in the address bar.`;
             } else {
-                // If no deferred prompt, hide by default (will show when event fires)
-                // But keep header button visible if we want to show it always
-                // Actually we only show header button when prompt is available
-                installHeaderBtn.classList.remove('show');
+                steps.innerHTML =
+                    `<strong>Desktop:</strong> Look for the install icon in the address bar or browser menu.<br />For Chrome: click the install icon ⬇️ in the address bar.`;
             }
         }
 
-        // Listen for beforeinstallprompt
+        function closeInstallOverlay() { document.getElementById('installOverlay').classList.remove('active'); }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
             console.log('📲 Install prompt captured');
-            if (!isAppInstalled()) {
-                installBannerEl.classList.add('show');
-                installHeaderBtn.classList.add('show');
-            }
         });
 
         window.addEventListener('appinstalled', () => {
             deferredPrompt = null;
-            installBannerEl.classList.remove('show');
-            installHeaderBtn.classList.remove('show');
             showToast('✅ SplitWise installed successfully!');
-            console.log('✅ App installed');
         });
-
-        // Install button handlers
-        document.getElementById('installBtn').addEventListener('click', async () => {
-            if (deferredPrompt) {
-                try {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        showToast('✅ Installing SplitWise...');
-                    } else {
-                        showToast('Installation cancelled.');
-                    }
-                    deferredPrompt = null;
-                    installBannerEl.classList.remove('show');
-                    installHeaderBtn.classList.remove('show');
-                } catch (err) {
-                    console.error('Install error:', err);
-                    showToast('⚠️ Could not start install.', 'error');
-                }
-            } else {
-                showToast('📲 Install prompt not available right now.', 'error');
-            }
-        });
-
-        document.getElementById('installClose').addEventListener('click', () => {
-            installBannerEl.classList.remove('show');
-            // Remember dismissal for this session
-            sessionStorage.setItem('installDismissed', 'true');
-        });
-
-        installHeaderBtn.addEventListener('click', async () => {
-            if (deferredPrompt) {
-                try {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        showToast('✅ Installing SplitWise...');
-                    } else {
-                        showToast('Installation cancelled.');
-                    }
-                    deferredPrompt = null;
-                    installBannerEl.classList.remove('show');
-                    installHeaderBtn.classList.remove('show');
-                } catch (err) {
-                    console.error('Install error:', err);
-                    showToast('⚠️ Could not start install.', 'error');
-                }
-            } else {
-                showToast('📲 Install prompt not available right now.', 'error');
-            }
-        });
-
-        // Check if already installed on load
-        if (isAppInstalled()) {
-            installBannerEl.classList.remove('show');
-            installHeaderBtn.classList.remove('show');
-        }
 
         // ================================================================
         // PARTICLES
         // ================================================================
         function initParticles() {
             const container = document.getElementById('particles');
+            const colors = ['#7c3aed', '#8b5cf6', '#a78bfa', '#34d399', '#fbbf24'];
             for (let i = 0; i < 30; i++) {
                 const span = document.createElement('span');
                 const size = 2 + Math.random() * 4;
@@ -3351,7 +3890,6 @@
                 span.style.left = Math.random() * 100 + '%';
                 span.style.animationDelay = Math.random() * 20 + 's';
                 span.style.animationDuration = 15 + Math.random() * 20 + 's';
-                const colors = ['#7c3aed', '#8b5cf6', '#a78bfa', '#34d399', '#fbbf24'];
                 span.style.background = colors[Math.floor(Math.random() * colors.length)];
                 container.appendChild(span);
             }
@@ -3360,48 +3898,31 @@
         // ================================================================
         // SPLASH
         // ================================================================
-        function hideSplash() {
-            document.getElementById('splashScreen').classList.add('hidden');
-        }
+        function hideSplash() { document.getElementById('splashScreen').classList.add('hidden'); }
 
         // ================================================================
         // DOM INIT
         // ================================================================
         document.addEventListener('DOMContentLoaded', function() {
 
-            // Show login overlay
             document.getElementById('loginOverlay').classList.add('active');
-
-            // Render avatar grid
             renderAvatarGrid();
-
-            // Set theme
             setTheme(getTheme());
-
-            // Reset inactivity timer
             resetInactivityTimer();
-
-            // Focus on username after splash
             setTimeout(() => document.getElementById('loginUsername').focus(), 500);
-
-            // Hide splash
             setTimeout(hideSplash, 1200);
-
-            // Init particles
             initParticles();
 
-            // Update install UI after a moment
-            setTimeout(updateInstallUI, 1000);
+            const savedTheme = localStorage.getItem('splitwise_color_theme') || 'purple';
+            selectColorTheme(savedTheme, true);
 
-            // Autocomplete for person name input
+            // Autocomplete
             const nameInput = document.getElementById('personNameInput');
             nameInput.addEventListener('input', function() { showNameSuggestions(this); });
             nameInput.addEventListener('blur', function() {
                 setTimeout(() => { document.getElementById('nameAutocompleteList').style.display = 'none'; }, 200);
             });
-            nameInput.addEventListener('focus', function() {
-                if (this.value.trim().length > 0) showNameSuggestions(this);
-            });
+            nameInput.addEventListener('focus', function() { if (this.value.trim().length > 0) showNameSuggestions(this); });
             nameInput.addEventListener('keydown', function(e) {
                 const list = document.getElementById('nameAutocompleteList');
                 if (list.style.display === 'none') return;
@@ -3421,16 +3942,12 @@
                     if (items[current]) items[current].classList.add('highlight');
                 } else if (e.key === 'Enter') {
                     const highlighted = list.querySelector('.highlight');
-                    if (highlighted) {
-                        e.preventDefault();
-                        highlighted.click();
-                    }
-                } else if (e.key === 'Escape') {
-                    list.style.display = 'none';
-                }
+                    if (highlighted) { e.preventDefault();
+                        highlighted.click(); }
+                } else if (e.key === 'Escape') { list.style.display = 'none'; }
             });
 
-            // Pin dots input handlers
+            // Pin dots
             ['accPin', 'accPinConfirm', 'loginPin'].forEach(id => {
                 const input = document.getElementById(id);
                 if (input) {
@@ -3443,9 +3960,18 @@
                 }
             });
 
+            // Load settings
+            try {
+                const raw = localStorage.getItem('splitwise_settings');
+                if (raw) { const parsed = JSON.parse(raw);
+                    settings = { ...settings, ...parsed }; }
+            } catch (_) {}
+            document.getElementById('subjectsGrid').className = settings.viewMode === 'grid' ? 'subjects-grid' :
+                'subjects-list';
+            document.getElementById('viewToggleBtn').textContent = settings.viewMode === 'grid' ? '📋' : '📊';
+
             console.log('✅ SplitWise Cloud loaded successfully!');
-            console.log('🔥 Firebase is connected and ready!');
-            console.log('📲 PWA install support enabled.');
+            console.log('🔥 Who Owes Whom auto-removes settled debts. Profile upload removed.');
         });
     </script>
 </body>
