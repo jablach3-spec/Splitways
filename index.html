@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#7c3aed" />
     <title>SplitWise – Cloud</title>
+    <!-- PWA Manifest (inline via blob) -->
+    <link rel="manifest" id="manifestLink" href="#" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -26,7 +28,6 @@
             measurementId: "G-MW1VCH7751"
         };
 
-        // Initialize Firebase - NO offline persistence
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
         const auth = firebase.auth();
@@ -35,7 +36,6 @@
         console.log("📁 Firestore:", db);
         console.log("🔐 Auth:", auth);
 
-        // Test connection immediately
         db.collection("test").doc("connection").set({
             message: "Firebase is working!",
             time: new Date().toISOString()
@@ -419,7 +419,7 @@
         .app-container {
             max-width: var(--container-max);
             margin: 0 auto;
-            padding: 20px 24px 60px;
+            padding: 20px 24px 80px;
             position: relative;
             z-index: 2;
             opacity: 0;
@@ -559,6 +559,34 @@
         }
         .whatsapp-btn i {
             font-size: 24px;
+        }
+
+        /* --- Install Button in Header --- */
+        .install-header-btn {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            padding: 0 18px;
+            height: 44px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .install-header-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.45);
+        }
+        .install-header-btn.show {
+            display: flex;
         }
 
         .btn {
@@ -1591,6 +1619,52 @@
             z-index: 1;
         }
 
+        /* ---- Install Banner (bottom) ---- */
+        .install-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9998;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 14px 24px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 90%;
+            animation: slideDown 0.5s ease;
+        }
+        .install-banner.show {
+            display: flex;
+        }
+        .install-banner .message {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .install-banner .btn {
+            padding: 8px 22px;
+            font-size: 14px;
+        }
+        .install-banner .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+        .install-banner .btn-close:hover {
+            color: var(--text-primary);
+        }
+
         .hidden {
             display: none !important;
         }
@@ -1633,7 +1707,7 @@
 
         @media (max-width: 640px) {
             .app-container {
-                padding: 12px 16px 40px;
+                padding: 12px 16px 80px;
             }
             .header {
                 flex-direction: column;
@@ -1689,6 +1763,19 @@
                 width: 44px;
                 padding: 0;
                 justify-content: center;
+            }
+            .install-banner {
+                padding: 12px 16px;
+                width: 95%;
+                bottom: 12px;
+            }
+            .install-header-btn {
+                font-size: 13px;
+                padding: 0 14px;
+                height: 38px;
+            }
+            .install-header-btn span.label {
+                display: none;
             }
         }
     </style>
@@ -1771,6 +1858,10 @@
                     <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
                     <button class="lang-btn" data-lang="ml" onclick="setLanguage('ml')">മ</button>
                 </div>
+                <!-- Install button in header -->
+                <button class="install-header-btn" id="installHeaderBtn" title="Install App">
+                    <span>📲</span> <span class="label">Install</span>
+                </button>
                 <a href="https://wa.me/971566412245?text=Hi" target="_blank" class="whatsapp-btn" title="Help line - WhatsApp">
                     <i class="fab fa-whatsapp"></i><span class="label">Help line</span>
                 </a>
@@ -1913,8 +2004,51 @@
         </div>
     </div>
 
+    <!-- ===== INSTALL BANNER (bottom) ===== -->
+    <div class="install-banner" id="installBanner">
+        <span class="message">📲 Install SplitWise App</span>
+        <button class="btn btn-primary" id="installBtn">Install</button>
+        <button class="btn-close" id="installClose">✕</button>
+    </div>
+
     <!-- ===== JAVASCRIPT ===== -->
     <script>
+        // ================================================================
+        // PWA MANIFEST (inline via blob URL)
+        // ================================================================
+        (function registerManifest() {
+            const manifest = {
+                name: "SplitWise Cloud",
+                short_name: "SplitWise",
+                description: "Split expenses with friends – cloud powered.",
+                start_url: ".",
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#0b0d1a",
+                theme_color: "#7c3aed",
+                icons: [{
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%237c3aed'/%3E%3Ctext x='256' y='340' font-size='280' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }, {
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%237c3aed'/%3E%3Ctext x='96' y='128' font-size='100' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E÷%3C/text%3E%3C/svg%3E",
+                    sizes: "192x192",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }]
+            };
+            try {
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.getElementById('manifestLink');
+                if (link) link.href = url;
+                console.log('✅ PWA manifest registered via blob URL');
+            } catch (e) {
+                console.warn('⚠️ Could not register manifest:', e);
+            }
+        })();
+
         // ================================================================
         // FIREBASE HELPERS
         // ================================================================
@@ -1925,6 +2059,7 @@
         let settings = { rounding: 2, viewMode: 'grid', idleTimeout: 5 };
         let inactivityTimer;
         let noteTimeout;
+        let deferredPrompt = null;
 
         const USERS_COLLECTION = 'users';
 
@@ -2053,6 +2188,8 @@
             showToast(`👋 Welcome, ${user.name}!`);
             history.pushState({ view: 'subjects' }, '');
             resetInactivityTimer();
+            // show install option if available
+            updateInstallUI();
         }
 
         function lockApp() {
@@ -2519,20 +2656,20 @@
                     if (due < today) overdueBadge = `<span class="overdue-badge">⚠️ Overdue</span>`;
                 }
                 return `
-                            <div class="subject-card glass animate-in" style="animation-delay:${(idx * 0.04)}s;" onclick="openSubject('${sub.id}')">
-                                ${!isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
-                                <div class="card-icon">${icon}</div>
-                                <div class="card-title">${escapeHtml(sub.name)} ${overdueBadge}</div>
-                                <div class="card-meta">
-                                    <span>👤 ${count} ${t('peopleCount')}</span>
-                                    <span>💰 ₹${fmt(total)}</span>
-                                    ${dateStr ? `<span>📅 ${dateStr}</span>` : ''}
-                                    ${isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
+                                <div class="subject-card glass animate-in" style="animation-delay:${(idx * 0.04)}s;" onclick="openSubject('${sub.id}')">
+                                    ${!isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
+                                    <div class="card-icon">${icon}</div>
+                                    <div class="card-title">${escapeHtml(sub.name)} ${overdueBadge}</div>
+                                    <div class="card-meta">
+                                        <span>👤 ${count} ${t('peopleCount')}</span>
+                                        <span>💰 ₹${fmt(total)}</span>
+                                        ${dateStr ? `<span>📅 ${dateStr}</span>` : ''}
+                                        ${isList ? `<button class="card-delete" onclick="event.stopPropagation();deleteSubject('${sub.id}')" title="${t('delete')}">🗑</button>` : ''}
+                                    </div>
+                                    <div style="margin-top:4px;">${tags}</div>
+                                    <div style="margin-top:6px;"><span class="card-badge">${t(sub.type) || sub.type}</span></div>
                                 </div>
-                                <div style="margin-top:4px;">${tags}</div>
-                                <div style="margin-top:6px;"><span class="card-badge">${t(sub.type) || sub.type}</span></div>
-                            </div>
-                        `;
+                            `;
             }).join('');
         }
 
@@ -2552,7 +2689,7 @@
             if (!name) { showToast(t('enterName'), 'error'); return; }
             const id = 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
             data.subjects.push({ id, name, type, date, people: [], notes: '', tags: [], dueDate: '',
-            settlementLog: [], createdAt: Date.now() });
+                settlementLog: [], createdAt: Date.now() });
             saveData();
             closeModal('createModal');
             showToast(`${t('create')}: ${name}`);
@@ -2632,37 +2769,37 @@
                     const total = getPersonTotal(p);
                     const expensesHtml = (p.expenses || []).map((e, ei) =>
                         `<div class="expense-item">
-                                    <span class="expense-cat">${escapeHtml(e.category || 'General')}</span>
-                                    <span class="expense-amount">₹${fmt(e.amount)}</span>
-                                    <div class="expense-actions">
-                                        <button onclick="editExpense('${p.id}', ${ei})" title="Edit">✏️</button>
-                                        <button onclick="removeExpense('${p.id}', ${ei})" title="Remove">✕</button>
-                                    </div>
-                                </div>`
+                                        <span class="expense-cat">${escapeHtml(e.category || 'General')}</span>
+                                        <span class="expense-amount">₹${fmt(e.amount)}</span>
+                                        <div class="expense-actions">
+                                            <button onclick="editExpense('${p.id}', ${ei})" title="Edit">✏️</button>
+                                            <button onclick="removeExpense('${p.id}', ${ei})" title="Remove">✕</button>
+                                        </div>
+                                    </div>`
                     ).join('');
                     return `
-                                <div class="person-card animate-in" style="animation-delay:${(idx * 0.04)}s;">
-                                    <div class="person-header">
-                                        <div class="person-info">
-                                            <div class="person-avatar" style="background:${color};">${initial}</div>
-                                            <span class="person-name">${escapeHtml(p.name)}</span>
+                                    <div class="person-card animate-in" style="animation-delay:${(idx * 0.04)}s;">
+                                        <div class="person-header">
+                                            <div class="person-info">
+                                                <div class="person-avatar" style="background:${color};">${initial}</div>
+                                                <span class="person-name">${escapeHtml(p.name)}</span>
+                                            </div>
+                                            <span class="person-total">Total: ₹${fmt(total)}</span>
+                                            <div class="person-actions">
+                                                <button class="person-edit" onclick="editPerson('${p.id}')" title="Edit" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;">✏️</button>
+                                                <button class="person-remove" onclick="removePerson('${p.id}')" title="${t('delete')}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button>
+                                            </div>
                                         </div>
-                                        <span class="person-total">Total: ₹${fmt(total)}</span>
-                                        <div class="person-actions">
-                                            <button class="person-edit" onclick="editPerson('${p.id}')" title="Edit" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;">✏️</button>
-                                            <button class="person-remove" onclick="removePerson('${p.id}')" title="${t('delete')}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button>
+                                        <div class="expense-list">
+                                            ${expensesHtml}
+                                            <div class="add-expense-row">
+                                                <input type="text" placeholder="Category" class="expense-cat-input" />
+                                                <input type="number" placeholder="Amount" class="expense-amt-input" step="0.01" min="0" />
+                                                <button class="btn btn-secondary btn-sm" onclick="addExpense(event, '${p.id}')">+ Add</button>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="expense-list">
-                                        ${expensesHtml}
-                                        <div class="add-expense-row">
-                                            <input type="text" placeholder="Category" class="expense-cat-input" />
-                                            <input type="number" placeholder="Amount" class="expense-amt-input" step="0.01" min="0" />
-                                            <button class="btn btn-secondary btn-sm" onclick="addExpense(event, '${p.id}')">+ Add</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
+                                `;
                 }).join('');
             }
             document.getElementById('resultsSection').classList.add('hidden');
@@ -2907,16 +3044,16 @@
                     amountDisplay = `<span class="amount-settled">Settled</span>`;
                 }
                 return `
-                            <tr>
-                                <td><strong>${escapeHtml(p.name)}</strong></td>
-                                <td>₹${fmt(p.paid)}</td>
-                                <td>
-                                    <span class="status-badge ${statusClass}">${statusText}</span>
-                                    ${amountDisplay ? ` ${amountDisplay}` : ''}
-                                    ${settleButton}
-                                </td>
-                            </tr>
-                        `;
+                                <tr>
+                                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                                    <td>₹${fmt(p.paid)}</td>
+                                    <td>
+                                        <span class="status-badge ${statusClass}">${statusText}</span>
+                                        ${amountDisplay ? ` ${amountDisplay}` : ''}
+                                        ${settleButton}
+                                    </td>
+                                </tr>
+                            `;
             }).join('');
         }
 
@@ -2993,15 +3130,15 @@
                     `<div class="expense-row"><span class="cat">${escapeHtml(e.category || 'General')}</span><span class="amt">₹${fmt(e.amount)}</span></div>`
                 ).join('');
                 html += `
-                            <div class="person-card">
-                                <div class="person-name">${escapeHtml(p.name)}</div>
-                                ${expensesHtml}
-                                <div class="person-total-share">
-                                    <span>Total: ₹${fmt(paid)}</span>
-                                    <span class="person-status ${statusClass}">${statusText}</span>
+                                <div class="person-card">
+                                    <div class="person-name">${escapeHtml(p.name)}</div>
+                                    ${expensesHtml}
+                                    <div class="person-total-share">
+                                        <span>Total: ₹${fmt(paid)}</span>
+                                        <span class="person-status ${statusClass}">${statusText}</span>
+                                    </div>
                                 </div>
-                            </div>
-                        `;
+                            `;
             });
             listContainer.innerHTML = html;
 
@@ -3098,6 +3235,110 @@
         }
 
         // ================================================================
+        // PWA INSTALL
+        // ================================================================
+        const installBannerEl = document.getElementById('installBanner');
+        const installHeaderBtn = document.getElementById('installHeaderBtn');
+
+        function isAppInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function updateInstallUI() {
+            if (isAppInstalled()) {
+                installBannerEl.classList.remove('show');
+                installHeaderBtn.classList.remove('show');
+                return;
+            }
+            // Show if we have a deferred prompt OR if the user hasn't dismissed it
+            if (deferredPrompt) {
+                installBannerEl.classList.add('show');
+                installHeaderBtn.classList.add('show');
+            } else {
+                // If no deferred prompt, hide by default (will show when event fires)
+                // But keep header button visible if we want to show it always
+                // Actually we only show header button when prompt is available
+                installHeaderBtn.classList.remove('show');
+            }
+        }
+
+        // Listen for beforeinstallprompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('📲 Install prompt captured');
+            if (!isAppInstalled()) {
+                installBannerEl.classList.add('show');
+                installHeaderBtn.classList.add('show');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            installBannerEl.classList.remove('show');
+            installHeaderBtn.classList.remove('show');
+            showToast('✅ SplitWise installed successfully!');
+            console.log('✅ App installed');
+        });
+
+        // Install button handlers
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                try {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('✅ Installing SplitWise...');
+                    } else {
+                        showToast('Installation cancelled.');
+                    }
+                    deferredPrompt = null;
+                    installBannerEl.classList.remove('show');
+                    installHeaderBtn.classList.remove('show');
+                } catch (err) {
+                    console.error('Install error:', err);
+                    showToast('⚠️ Could not start install.', 'error');
+                }
+            } else {
+                showToast('📲 Install prompt not available right now.', 'error');
+            }
+        });
+
+        document.getElementById('installClose').addEventListener('click', () => {
+            installBannerEl.classList.remove('show');
+            // Remember dismissal for this session
+            sessionStorage.setItem('installDismissed', 'true');
+        });
+
+        installHeaderBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                try {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('✅ Installing SplitWise...');
+                    } else {
+                        showToast('Installation cancelled.');
+                    }
+                    deferredPrompt = null;
+                    installBannerEl.classList.remove('show');
+                    installHeaderBtn.classList.remove('show');
+                } catch (err) {
+                    console.error('Install error:', err);
+                    showToast('⚠️ Could not start install.', 'error');
+                }
+            } else {
+                showToast('📲 Install prompt not available right now.', 'error');
+            }
+        });
+
+        // Check if already installed on load
+        if (isAppInstalled()) {
+            installBannerEl.classList.remove('show');
+            installHeaderBtn.classList.remove('show');
+        }
+
+        // ================================================================
         // PARTICLES
         // ================================================================
         function initParticles() {
@@ -3148,6 +3389,9 @@
 
             // Init particles
             initParticles();
+
+            // Update install UI after a moment
+            setTimeout(updateInstallUI, 1000);
 
             // Autocomplete for person name input
             const nameInput = document.getElementById('personNameInput');
@@ -3201,7 +3445,7 @@
 
             console.log('✅ SplitWise Cloud loaded successfully!');
             console.log('🔥 Firebase is connected and ready!');
-            console.log('📱 App is online mode only - no offline persistence');
+            console.log('📲 PWA install support enabled.');
         });
     </script>
 </body>
